@@ -1,36 +1,34 @@
 package com.worksphere.repository;
 
-import com.worksphere.dto.ProjectResponse;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.*;
-import java.util.concurrent.atomic.AtomicLong;
+import com.worksphere.entity.Project;
 
-@Repository
-public class ProjectRepository {
 
-    private final Map<Long, ProjectResponse> projects = new HashMap<>();
+public interface ProjectRepository extends JpaRepository<Project, Long> {}
 
-    private final AtomicLong idGenerator = new AtomicLong(0);
+    // private final Map<Long, ProjectResponse> projects = new HashMap<>();
 
-    public ProjectResponse save(ProjectResponse project) {
-        Long id = idGenerator.incrementAndGet();
-        ProjectResponse savedProject = new ProjectResponse(
-                id,
-                project.getName(),
-                project.getDescription()
-        );
+    // private final AtomicLong idGenerator = new AtomicLong(0);
 
-        projects.put(id, savedProject);
+    // public ProjectResponse save(ProjectResponse project) {
+    //     Long id = idGenerator.incrementAndGet();
+    //     ProjectResponse savedProject = new ProjectResponse(
+    //             id,
+    //             project.getName(),
+    //             project.getDescription()
+    //     );
 
-        return savedProject;
-    }
+    //     projects.put(id, savedProject);
 
-    public Optional<ProjectResponse> findById(Long id) {
-        return Optional.ofNullable(projects.get(id));
-    }
+    //     return savedProject;
+    // }
 
-    public List<ProjectResponse> findAll() {
-        return new ArrayList<>(projects.values());
-    }
-}
+    // public Optional<ProjectResponse> findById(Long id) {
+    //     return Optional.ofNullable(projects.get(id));
+    // }
+
+    // public List<ProjectResponse> findAll() {
+    //     return new ArrayList<>(projects.values());
+    // }
+// }
